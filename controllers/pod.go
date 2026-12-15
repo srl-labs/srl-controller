@@ -62,6 +62,8 @@ func (r *SrlinuxReconciler) podForSrlinux(
 		createStartupConfigVolumesAndMounts(s, pod, log)
 	}
 
+	applySidecars(s, pod)
+
 	//nolint:godox
 	// TODO: handle the error
 	_ = ctrl.SetControllerReference(s, pod, r.Scheme)

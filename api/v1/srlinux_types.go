@@ -31,6 +31,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 package v1
 
 import (
+	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
@@ -44,6 +45,12 @@ type SrlinuxSpec struct {
 	// Version may be set in kne topology as a mean to explicitly provide version information
 	// in case it is not encoded in the image tag
 	Version string `json:"version,omitempty"`
+	// ExtraContainers appends additional sidecar containers to the SR Linux Pod.
+	ExtraContainers []corev1.Container `json:"extraContainers,omitempty"`
+	// ExtraVolumes appends additional volumes to the SR Linux Pod.
+	ExtraVolumes []corev1.Volume `json:"extraVolumes,omitempty"`
+	// ShareProcessNamespace enables shared PID namespace on the SR Linux Pod.
+	ShareProcessNamespace *bool `json:"shareProcessNamespace,omitempty"`
 }
 
 // SrlinuxStatus defines the observed state of Srlinux.
