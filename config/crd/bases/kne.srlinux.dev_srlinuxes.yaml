@@ -131,6 +131,27 @@ spec:
                 type: string
               num-interfaces:
                 type: integer
+              extraContainers:
+                description: ExtraContainers appends additional sidecar containers to the SR Linux Pod.
+                items:
+                  type: object
+                  x-kubernetes-preserve-unknown-fields: true
+                type: array
+              extraInitContainers:
+                description: ExtraInitContainers appends additional init containers to the SR Linux Pod.
+                items:
+                  type: object
+                  x-kubernetes-preserve-unknown-fields: true
+                type: array
+              extraVolumes:
+                description: ExtraVolumes appends additional volumes to the SR Linux Pod.
+                items:
+                  type: object
+                  x-kubernetes-preserve-unknown-fields: true
+                type: array
+              shareProcessNamespace:
+                description: ShareProcessNamespace enables shared PID namespace on the SR Linux Pod.
+                type: boolean
               version:
                 description: |-
                   Version may be set in kne topology as a mean to explicitly provide version information
