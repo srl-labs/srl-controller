@@ -12,6 +12,7 @@ func TestApplySidecars(t *testing.T) {
 	s := &srlinuxv1.Srlinux{
 		Spec: srlinuxv1.SrlinuxSpec{
 			ExtraContainers:       []corev1.Container{{Name: "sidecar", Image: "example/sidecar:latest"}},
+			ExtraInitContainers:   []corev1.Container{{Name: "copy-helper", Image: "example/helper:latest"}},
 			ExtraVolumes:          []corev1.Volume{{Name: "sidecar-cfg"}},
 			ShareProcessNamespace: &share,
 		},

@@ -47,6 +47,8 @@ type SrlinuxSpec struct {
 	Version string `json:"version,omitempty"`
 	// ExtraContainers appends additional sidecar containers to the SR Linux Pod.
 	ExtraContainers []corev1.Container `json:"extraContainers,omitempty"`
+	// ExtraInitContainers appends additional init containers to the SR Linux Pod.
+	ExtraInitContainers []corev1.Container `json:"extraInitContainers,omitempty"`
 	// ExtraVolumes appends additional volumes to the SR Linux Pod.
 	ExtraVolumes []corev1.Volume `json:"extraVolumes,omitempty"`
 	// ShareProcessNamespace enables shared PID namespace on the SR Linux Pod.

@@ -137,6 +137,12 @@ spec:
                   type: object
                   x-kubernetes-preserve-unknown-fields: true
                 type: array
+              extraInitContainers:
+                description: ExtraInitContainers appends additional init containers to the SR Linux Pod.
+                items:
+                  type: object
+                  x-kubernetes-preserve-unknown-fields: true
+                type: array
               extraVolumes:
                 description: ExtraVolumes appends additional volumes to the SR Linux Pod.
                 items:

@@ -14,6 +14,9 @@ func applySidecars(s *srlinuxv1.Srlinux, pod *corev1.Pod) {
 	if len(s.Spec.ExtraContainers) > 0 {
 		pod.Spec.Containers = append(pod.Spec.Containers, s.Spec.ExtraContainers...)
 	}
+	if len(s.Spec.ExtraInitContainers) > 0 {
+		pod.Spec.InitContainers = append(pod.Spec.InitContainers, s.Spec.ExtraInitContainers...)
+	}
 	if len(s.Spec.ExtraVolumes) > 0 {
 		pod.Spec.Volumes = append(pod.Spec.Volumes, s.Spec.ExtraVolumes...)
 	}
